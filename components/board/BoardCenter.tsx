@@ -16,12 +16,9 @@ export default function BoardCenter() {
       <p className="text-[8px] sm:text-[10px] uppercase tracking-widest text-muted mb-1">
         The Journey of
       </p>
-      <h2 className="font-serif text-base sm:text-2xl text-foreground mb-1 leading-tight">
+      <h2 className="font-serif text-base sm:text-2xl text-foreground mb-3 leading-tight">
         Cindy Zhang
       </h2>
-      <p className="font-serif text-[9px] sm:text-xs text-muted italic mb-3">
-        张心悦
-      </p>
       <div className="w-8 h-px bg-border mb-3" />
       <div className="space-y-1">
         {values.map((v) => (

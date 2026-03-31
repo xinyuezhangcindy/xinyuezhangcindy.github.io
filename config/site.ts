@@ -8,9 +8,9 @@ export const siteConfig = {
   // 2–3 sentences on the arc from China → CMC → diverse work.
   backgroundSummary:
     "Grew up in Shenzhen and Beijing before coming to Claremont McKenna College. Since then: economic research at The Brattle Group, product work at Tilda Research, policy at Landesa, and biz dev at Cobalt Fashion — with co-founding Sparkathon and leading International Connect's mentorship network in between.",
-  email: "xinyuezhangcindy@gmail.com",
+  email: "xzhang25@cmc.edu",
   github: "https://github.com/xinyuezhangcindy",
-  linkedin: "https://linkedin.com/in/xinyuezhangcindy",
+  linkedin: "https://www.linkedin.com/in/xyz25",
   resumeUrl: "/files/resume.pdf",
   isOpenToWork: true,
   currentStatus: "Graduating May 2025 · Open to full-time roles in product, research, or policy",
