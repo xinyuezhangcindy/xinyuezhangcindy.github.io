@@ -1,47 +1,51 @@
 import type { Metadata } from "next";
 import MonopolyBoard from "@/components/board/MonopolyBoard";
+import { GROUP_GRADIENTS } from "@/data/board";
 
 export const metadata: Metadata = {
   title: "Journey — Cindy Zhang",
   description: "An interactive map of the places and experiences that shaped me.",
 };
 
+const LEGEND = [
+  { label: "China",      group: "china"  },
+  { label: "US",         group: "us"     },
+  { label: "Cities",     group: "cities" },
+  { label: "World",      group: "world"  },
+] as const;
+
 export default function JourneyPage() {
   return (
     <main className="flex flex-col items-center px-4 py-10 sm:py-16">
-      <div className="text-center mb-8 max-w-lg">
+      {/* Header */}
+      <div className="text-center mb-10 max-w-lg">
         <h1 className="font-serif text-3xl sm:text-4xl text-foreground mb-3">
           The Journey
         </h1>
         <p className="text-sm text-muted leading-relaxed">
           Every stop a place that shaped me.
           <br />
-          Hover over a square to explore.
+          Hover over a card to explore.
         </p>
       </div>
 
+      {/* Board */}
       <MonopolyBoard />
 
-      <div className="mt-8 flex flex-wrap justify-center gap-4 text-xs text-muted max-w-lg">
-        {[
-          { color: "#C0392B", label: "Shenzhen" },
-          { color: "#E74C3C", label: "Beijing" },
-          { color: "#C8A951", label: "Claremont" },
-          { color: "#2C3E50", label: "New York" },
-          { color: "#16A085", label: "San Francisco" },
-          { color: "#BF360C", label: "Chicago" },
-          { color: "#8E44AD", label: "Travel" },
-          { color: "#F39C12", label: "Chance" },
-          { color: "#27AE60", label: "Community Chest" },
-        ].map(({ color, label }) => (
-          <span key={label} className="flex items-center gap-1.5">
-            <span
-              className="inline-block w-3 h-3 rounded-sm flex-shrink-0"
-              style={{ backgroundColor: color }}
-            />
-            {label}
-          </span>
-        ))}
+      {/* Legend */}
+      <div className="mt-10 flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs text-muted">
+        {LEGEND.map(({ label, group }) => {
+          const [c1, c2] = GROUP_GRADIENTS[group];
+          return (
+            <span key={label} className="flex items-center gap-1.5">
+              <span
+                className="inline-block w-3 h-3 rounded-sm flex-shrink-0"
+                style={{ background: `linear-gradient(135deg, ${c1}, ${c2})` }}
+              />
+              {label}
+            </span>
+          );
+        })}
       </div>
     </main>
   );

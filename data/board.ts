@@ -1,446 +1,145 @@
-export type SquareCategory =
-  | "corner"
-  | "china-shenzhen"
-  | "china-beijing"
-  | "transition"
-  | "us-claremont"
-  | "us-ny"
-  | "us-sf"
-  | "us-chi"
-  | "travel"
-  | "chance"
-  | "community-chest";
+// ─────────────────────────────────────────────────────────────────────────────
+// Journey Board Data — 12 cells, 3×4 snake-path grid
+//
+// TO UPDATE CONTENT: edit the `content` field of any cell below.
+// TO ADD AN SVG ICON: set `svgPath` to "/svgs/<filename>.svg" once generated.
+// Push to GitHub and the site auto-deploys.
+// ─────────────────────────────────────────────────────────────────────────────
 
-export interface BoardSquare {
+export type CellGroup = "start" | "china" | "us" | "cities" | "world" | "end";
+
+export interface JourneyCell {
   id: string;
-  position: number; // 0–39, clockwise from bottom-right corner
+  position: number; // 1–12 (snake order)
   label: string;
-  sublabel?: string;
-  category: SquareCategory;
-  emoji?: string;
+  group: CellGroup;
+  emoji: string;
   years?: string;
-  content: string; // hover text — update this anytime in this file
+  content: string;
+  svgPath?: string; // e.g. "/svgs/cell-shenzhen.svg" — leave undefined until ready
 }
 
-export const CATEGORY_COLORS: Record<SquareCategory, string> = {
-  corner: "#1A1A1A",
-  "china-shenzhen": "#C0392B",
-  "china-beijing": "#E74C3C",
-  transition: "#95A5A6",
-  "us-claremont": "#C8A951",
-  "us-ny": "#2C3E50",
-  "us-sf": "#16A085",
-  "us-chi": "#BF360C",
-  travel: "#8E44AD",
-  chance: "#F39C12",
-  "community-chest": "#27AE60",
+// Gradient pairs for each group [top color, bottom color]
+export const GROUP_GRADIENTS: Record<CellGroup, [string, string]> = {
+  start:  ["#F59E0B", "#FCD34D"],
+  china:  ["#E05D44", "#F28B74"],
+  us:     ["#7C3AED", "#A78BFA"],
+  cities: ["#2563EB", "#60A5FA"],
+  world:  ["#059669", "#34D399"],
+  end:    ["#EC4899", "#8B5CF6"],
 };
 
-export type PopupSide = "up" | "down" | "left" | "right";
-
-// Maps a 0–39 board position to a CSS grid coordinate (1-indexed).
-// Clockwise from bottom-right: bottom row → left col → top row → right col.
-export function positionToGrid(pos: number): { row: number; col: number } {
-  if (pos === 0) return { row: 11, col: 11 };
-  if (pos >= 1 && pos <= 9) return { row: 11, col: 11 - pos };
-  if (pos === 10) return { row: 11, col: 1 };
-  if (pos >= 11 && pos <= 19) return { row: 11 - (pos - 10), col: 1 };
-  if (pos === 20) return { row: 1, col: 1 };
-  if (pos >= 21 && pos <= 29) return { row: 1, col: pos - 19 };
-  if (pos === 30) return { row: 1, col: 11 };
-  if (pos >= 31 && pos <= 39) return { row: pos - 29, col: 11 };
-  return { row: 1, col: 1 };
+// Maps position 1–12 to { col, row } (0-indexed) for CSS grid placement.
+// Snake path: bottom row L→R, middle row R→L, top row L→R.
+export function cellGridPos(pos: number): { col: number; row: number } {
+  if (pos <= 4)  return { col: pos - 1,        row: 2 }; // bottom L→R
+  if (pos <= 8)  return { col: 3 - (pos - 5),  row: 1 }; // middle R→L
+  return               { col: pos - 9,          row: 0 }; // top L→R
 }
 
-// Which direction the hover popup should appear relative to the square.
-export function getPopupSide(position: number): PopupSide {
-  if (position >= 1 && position <= 10) return "up";
-  if (position >= 11 && position <= 19) return "right";
-  if (position === 20) return "right";
-  if (position >= 21 && position <= 30) return "down";
-  if (position >= 31 && position <= 39) return "left";
-  return "up";
-}
-
-// ─────────────────────────────────────────────
-// BOARD CONTENT — edit `content` for any square to fill it in.
-// All other fields (label, emoji, years) can be updated too.
-// ─────────────────────────────────────────────
-export const boardSquares: BoardSquare[] = [
-  // ── BOTTOM ROW: right → left (positions 0–10) ── China Chapter ──
+// ─────────────────────────────────────────────────────────────────────────────
+// BOARD CONTENT — edit `content` to fill in your story for each stop.
+// ─────────────────────────────────────────────────────────────────────────────
+export const journeyCells: JourneyCell[] = [
   {
-    id: "go",
-    position: 0,
-    label: "GO",
-    sublabel: "Shenzhen · Start",
-    category: "corner",
-    emoji: "🇨🇳",
-    years: "2002",
-    content: "[to be filled]",
-  },
-  {
-    id: "shenzhen-roots",
+    id: "start",
     position: 1,
-    label: "Shenzhen",
-    sublabel: "Little World",
-    category: "china-shenzhen",
-    emoji: "🏘️",
-    years: "2002–2008",
+    label: "START",
+    group: "start",
+    emoji: "🚀",
     content: "[to be filled]",
   },
   {
-    id: "shenzhen-school",
+    id: "shenzhen",
     position: 2,
     label: "Shenzhen",
-    sublabel: "School Days",
-    category: "china-shenzhen",
-    emoji: "📚",
-    years: "2008–2014",
+    group: "china",
+    emoji: "🏙️",
+    years: "2002–2016",
     content: "[to be filled]",
   },
   {
-    id: "shenzhen-badminton",
+    id: "beijing",
     position: 3,
-    label: "Shenzhen",
-    sublabel: "Badminton",
-    category: "china-shenzhen",
-    emoji: "🏸",
-    content: "[to be filled]",
-  },
-  {
-    id: "chance-1",
-    position: 4,
-    label: "CHANCE",
-    category: "chance",
-    emoji: "🎴",
-    content: "Roll for adventure.",
-  },
-  {
-    id: "shenzhen-stage",
-    position: 5,
-    label: "Shenzhen",
-    sublabel: "First Stage",
-    category: "china-shenzhen",
-    emoji: "🎭",
-    content: "[to be filled]",
-  },
-  {
-    id: "community-1",
-    position: 6,
-    label: "Community",
-    sublabel: "Chest",
-    category: "community-chest",
-    emoji: "💌",
-    content: "Community is everything. It's the people who show up.",
-  },
-  {
-    id: "shenzhen-growing",
-    position: 7,
-    label: "Shenzhen",
-    sublabel: "Growing Up",
-    category: "china-shenzhen",
-    emoji: "🌱",
-    content: "[to be filled]",
-  },
-  {
-    id: "shenzhen-debates",
-    position: 8,
-    label: "Shenzhen",
-    sublabel: "First Debates",
-    category: "china-shenzhen",
-    emoji: "🎙️",
-    content: "[to be filled]",
-  },
-  {
-    id: "shenzhen-boarding",
-    position: 9,
-    label: "Boarding",
-    sublabel: "School",
-    category: "china-shenzhen",
-    emoji: "🏫",
-    content: "[to be filled]",
-  },
-
-  // ── BOTTOM-LEFT CORNER: Beijing ──
-  {
-    id: "beijing-corner",
-    position: 10,
     label: "Beijing",
-    sublabel: "Chapter II",
-    category: "corner",
+    group: "china",
     emoji: "🏯",
-    years: "2016–2018",
-    content: "[to be filled]",
-  },
-
-  // ── LEFT COLUMN: bottom → top (positions 11–19) ── Beijing ──
-  {
-    id: "beijing-debates",
-    position: 11,
-    label: "Beijing",
-    sublabel: "Debates",
-    category: "china-beijing",
-    emoji: "🗣️",
+    years: "2016–2019",
     content: "[to be filled]",
   },
   {
-    id: "beijing-policy",
-    position: 12,
-    label: "Beijing",
-    sublabel: "Policy Work",
-    category: "china-beijing",
-    emoji: "📜",
-    content: "[to be filled]",
-  },
-  {
-    id: "beijing-community",
-    position: 13,
-    label: "Beijing",
-    sublabel: "Community",
-    category: "china-beijing",
-    emoji: "🤝",
-    content: "[to be filled]",
-  },
-  {
-    id: "chance-2",
-    position: 14,
-    label: "CHANCE",
-    category: "chance",
-    emoji: "🎴",
-    content: "The universe expands in all dimensions simultaneously.",
-  },
-  {
-    id: "beijing-nights",
-    position: 15,
-    label: "Beijing",
-    sublabel: "Late Nights",
-    category: "china-beijing",
-    emoji: "🌙",
-    content: "[to be filled]",
-  },
-  {
-    id: "community-2",
-    position: 16,
-    label: "Community",
-    sublabel: "Chest",
-    category: "community-chest",
-    emoji: "💌",
-    content: "Genuine connections > a thousand acquaintances.",
-  },
-  {
-    id: "beijing-college-apps",
-    position: 17,
-    label: "Beijing",
-    sublabel: "College Apps",
-    category: "china-beijing",
-    emoji: "✏️",
-    content: "[to be filled]",
-  },
-  {
-    id: "the-flight",
-    position: 18,
-    label: "The Flight",
-    sublabel: "West",
-    category: "transition",
+    id: "leaving",
+    position: 4,
+    label: "Leaving Home",
+    group: "us",
     emoji: "✈️",
-    content: "[to be filled]",
-  },
-  {
-    id: "culture-shock",
-    position: 19,
-    label: "Culture",
-    sublabel: "Shock",
-    category: "transition",
-    emoji: "🌎",
-    content: "[to be filled]",
-  },
-
-  // ── TOP-LEFT CORNER: Move to US ──
-  {
-    id: "move-to-us",
-    position: 20,
-    label: "Move to US",
-    sublabel: "2019",
-    category: "corner",
-    emoji: "🗽",
     years: "2019",
     content: "[to be filled]",
   },
-
-  // ── TOP ROW: left → right (positions 21–29) ── US Chapter ──
   {
-    id: "claremont-year1",
-    position: 21,
+    id: "claremont",
+    position: 5,
     label: "Claremont",
-    sublabel: "Year One",
-    category: "us-claremont",
+    group: "us",
     emoji: "🌅",
-    years: "2019–2020",
-    content: "[to be filled]",
-  },
-  {
-    id: "claremont-economics",
-    position: 22,
-    label: "Claremont",
-    sublabel: "Economics",
-    category: "us-claremont",
-    emoji: "📊",
+    years: "2019–2023",
     content: "[to be filled]",
   },
   {
     id: "sparkathon",
-    position: 23,
+    position: 6,
     label: "Sparkathon",
-    sublabel: "250 people",
-    category: "us-claremont",
+    group: "us",
     emoji: "⚡",
     years: "2022",
     content: "[to be filled]",
   },
   {
-    id: "intl-connect",
-    position: 24,
-    label: "Int'l Connect",
-    sublabel: "60 Mentors",
-    category: "us-claremont",
-    emoji: "🌐",
-    content: "[to be filled]",
-  },
-  {
-    id: "chance-3",
-    position: 25,
-    label: "CHANCE",
-    category: "chance",
-    emoji: "🎴",
-    content: "Make one genuine connection. That's how communities start.",
-  },
-  {
-    id: "ny-landesa",
-    position: 26,
+    id: "newyork",
+    position: 7,
     label: "New York",
-    sublabel: "Landesa",
-    category: "us-ny",
-    emoji: "🏛️",
+    group: "cities",
+    emoji: "🗽",
     content: "[to be filled]",
   },
   {
-    id: "ny-brattle",
-    position: 27,
-    label: "New York",
-    sublabel: "Brattle Group",
-    category: "us-ny",
-    emoji: "🏙️",
-    content: "[to be filled]",
-  },
-  {
-    id: "community-3",
-    position: 28,
-    label: "Community",
-    sublabel: "Chest",
-    category: "community-chest",
-    emoji: "💌",
-    content: "Execution is a form of respect — for the idea and the people counting on you.",
-  },
-  {
-    id: "dc",
-    position: 29,
-    label: "Washington",
-    sublabel: "D.C.",
-    category: "us-ny",
-    emoji: "🏛️",
-    content: "[to be filled]",
-  },
-
-  // ── TOP-RIGHT CORNER: The Builder ──
-  {
-    id: "builder-corner",
-    position: 30,
-    label: "Builder's",
-    sublabel: "Corner",
-    category: "corner",
-    emoji: "🔨",
-    content: "[to be filled]",
-  },
-
-  // ── RIGHT COLUMN: top → bottom (positions 31–39) ── West + Beyond ──
-  {
-    id: "sf-tilda",
-    position: 31,
+    id: "sf",
+    position: 8,
     label: "San Francisco",
-    sublabel: "Tilda Research",
-    category: "us-sf",
+    group: "cities",
     emoji: "🌁",
     content: "[to be filled]",
   },
   {
-    id: "sf-west-coast",
-    position: 32,
-    label: "San Francisco",
-    sublabel: "West Coast",
-    category: "us-sf",
-    emoji: "🌉",
-    content: "[to be filled]",
-  },
-  {
-    id: "chi-cobalt",
-    position: 33,
+    id: "chicago",
+    position: 9,
     label: "Chicago",
-    sublabel: "Cobalt Fashion",
-    category: "us-chi",
+    group: "cities",
     emoji: "💨",
     content: "[to be filled]",
   },
   {
-    id: "chi-energy",
-    position: 34,
-    label: "Chicago",
-    sublabel: "City Energy",
-    category: "us-chi",
-    emoji: "🏙️",
-    content: "[to be filled]",
-  },
-  {
-    id: "chance-4",
-    position: 35,
-    label: "CHANCE",
-    category: "chance",
-    emoji: "🎴",
-    content: "Balance isn't stillness. It's knowing when to run and when to rest.",
-  },
-  {
-    id: "backpacking",
-    position: 36,
+    id: "world",
+    position: 10,
     label: "30+ Countries",
-    sublabel: "Backpacking",
-    category: "travel",
+    group: "world",
     emoji: "🎒",
     content: "[to be filled]",
   },
   {
     id: "writing",
-    position: 37,
+    position: 11,
     label: "The Writing",
-    sublabel: "Begins",
-    category: "travel",
+    group: "world",
     emoji: "✍️",
     content: "[to be filled]",
   },
   {
-    id: "community-4",
-    position: 38,
-    label: "Community",
-    sublabel: "Chest",
-    category: "community-chest",
-    emoji: "💌",
-    content: "A balanced life isn't a compromise. It's the whole point.",
-  },
-  {
-    id: "whats-next",
-    position: 39,
-    label: "What's Next",
-    sublabel: "...",
-    category: "transition",
-    emoji: "🔮",
+    id: "next",
+    position: 12,
+    label: "NEXT",
+    group: "end",
+    emoji: "✨",
     content: "[to be filled]",
   },
 ];
