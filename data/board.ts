@@ -47,6 +47,7 @@ export const journeyCells: JourneyCell[] = [
     label: "START",
     group: "start",
     emoji: "🚀",
+    svgPath: "/svgs/cell-start.svg",
     content: "[to be filled]",
   },
   {
@@ -56,6 +57,7 @@ export const journeyCells: JourneyCell[] = [
     group: "china",
     emoji: "🏙️",
     years: "2002–2016",
+    svgPath: "/svgs/cell-shenzhen.svg",
     content: "[to be filled]",
   },
   {
@@ -65,6 +67,7 @@ export const journeyCells: JourneyCell[] = [
     group: "china",
     emoji: "🏯",
     years: "2016–2019",
+    svgPath: "/svgs/cell-beijing.svg",
     content: "[to be filled]",
   },
   {
@@ -74,6 +77,7 @@ export const journeyCells: JourneyCell[] = [
     group: "us",
     emoji: "✈️",
     years: "2019",
+    svgPath: "/svgs/cell-leaving.svg",
     content: "[to be filled]",
   },
   {
@@ -83,6 +87,7 @@ export const journeyCells: JourneyCell[] = [
     group: "us",
     emoji: "🌅",
     years: "2019–2023",
+    svgPath: "/svgs/cell-claremont.svg",
     content: "[to be filled]",
   },
   {
@@ -92,6 +97,7 @@ export const journeyCells: JourneyCell[] = [
     group: "us",
     emoji: "⚡",
     years: "2022",
+    // svgPath: "/svgs/cell-sparkathon.svg", — regenerate on quiver.ai and uncomment
     content: "[to be filled]",
   },
   {
@@ -100,6 +106,7 @@ export const journeyCells: JourneyCell[] = [
     label: "New York",
     group: "cities",
     emoji: "🗽",
+    svgPath: "/svgs/cell-newyork.svg",
     content: "[to be filled]",
   },
   {
@@ -108,6 +115,7 @@ export const journeyCells: JourneyCell[] = [
     label: "San Francisco",
     group: "cities",
     emoji: "🌁",
+    svgPath: "/svgs/cell-sf.svg",
     content: "[to be filled]",
   },
   {
@@ -116,6 +124,7 @@ export const journeyCells: JourneyCell[] = [
     label: "Chicago",
     group: "cities",
     emoji: "💨",
+    svgPath: "/svgs/cell-chicago.svg",
     content: "[to be filled]",
   },
   {
@@ -124,6 +133,7 @@ export const journeyCells: JourneyCell[] = [
     label: "30+ Countries",
     group: "world",
     emoji: "🎒",
+    svgPath: "/svgs/cell-world.svg",
     content: "[to be filled]",
   },
   {
@@ -132,6 +142,7 @@ export const journeyCells: JourneyCell[] = [
     label: "The Writing",
     group: "world",
     emoji: "✍️",
+    // svgPath: "/svgs/cell-writing.svg", — generate on quiver.ai and uncomment
     content: "[to be filled]",
   },
   {
@@ -140,6 +151,7 @@ export const journeyCells: JourneyCell[] = [
     label: "NEXT",
     group: "end",
     emoji: "✨",
+    // svgPath: "/svgs/cell-next.svg", — generate on quiver.ai and uncomment
     content: "[to be filled]",
   },
 ];

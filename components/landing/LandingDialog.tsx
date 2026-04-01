@@ -8,26 +8,32 @@ const TYPING_SPEED_MS = 28; // ms per character
 
 interface OptionCard {
   emoji: string;
+  svgPath: string; // Quiver AI illustration
   label: string;
   sub: string;
   href: string;
-  accent: string; // tailwind bg class for hover
+  hoverBorder: string;
+  hoverBg: string;
 }
 
 const OPTIONS: OptionCard[] = [
   {
     emoji: "💼",
+    svgPath: "/svgs/professional.svg",
     label: "The Professional",
     sub: "Consulting · Research · PM · Policy",
     href: "/about",
-    accent: "hover:border-blue-400",
+    hoverBorder: "hover:border-blue-300",
+    hoverBg: "hover:bg-blue-50/60",
   },
   {
     emoji: "🌍",
+    svgPath: "/svgs/explorer.svg",
     label: "The Explorer",
     sub: "30+ countries · Hackathons · Stories",
     href: "/journey",
-    accent: "hover:border-violet-400",
+    hoverBorder: "hover:border-violet-300",
+    hoverBg: "hover:bg-violet-50/60",
   },
 ];
 
@@ -97,9 +103,17 @@ export default function LandingDialog({ onClose }: { onClose: () => void }) {
               <button
                 key={opt.href}
                 onClick={() => handleOption(opt.href)}
-                className={`group flex flex-col items-start gap-2 text-left rounded-2xl border-2 border-[#E5E7EB] bg-white p-4 transition-all duration-200 ${opt.accent} hover:shadow-md hover:-translate-y-0.5 active:scale-95`}
+                className={`group flex flex-col items-center gap-2.5 text-center rounded-2xl border-2 border-[#E5E7EB] bg-white p-4 transition-all duration-200 ${opt.hoverBorder} ${opt.hoverBg} hover:shadow-md hover:-translate-y-0.5 active:scale-95`}
               >
-                <span className="text-3xl">{opt.emoji}</span>
+                {/* Quiver AI illustration */}
+                <div className="w-16 h-16 flex items-center justify-center">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={opt.svgPath}
+                    alt={opt.label}
+                    className="w-full h-full object-contain"
+                  />
+                </div>
                 <span className="text-sm font-semibold text-[#111827] leading-tight">
                   {opt.label}
                 </span>

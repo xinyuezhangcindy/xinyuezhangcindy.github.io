@@ -1,14 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { type JourneyCell, GROUP_GRADIENTS, cellGridPos } from "@/data/board";
 
 interface Props {
   cell: JourneyCell;
 }
 
-// Which direction the popup opens based on grid row
 function popupDir(row: number): "up" | "down" {
   return row === 0 ? "down" : "up";
 }
@@ -37,7 +35,7 @@ export default function JourneyCellComponent({ cell }: Props) {
 
       {/* Sheen stripe */}
       <div
-        className="absolute inset-x-0 top-0 h-2 rounded-t-[18px] opacity-30"
+        className="absolute inset-x-0 top-0 h-2 rounded-t-[18px] opacity-25"
         style={{ background: "linear-gradient(180deg, white, transparent)" }}
       />
 
@@ -50,29 +48,41 @@ export default function JourneyCellComponent({ cell }: Props) {
       {(isStart || isEnd) && (
         <span
           className="absolute top-2.5 right-2.5 px-1.5 py-0.5 rounded text-[9px] font-bold z-10"
-          style={{
-            background: "rgba(255,255,255,0.25)",
-            color: "white",
-          }}
+          style={{ background: "rgba(255,255,255,0.28)", color: "white" }}
         >
           {isStart ? "START" : "END"}
         </span>
       )}
 
-      {/* Icon: SVG file or emoji */}
-      <div className="relative z-10 flex flex-col items-center justify-center h-full gap-2 px-3 pt-3 pb-3">
+      {/* Content */}
+      <div className="relative z-10 flex flex-col items-center justify-center h-full gap-2 px-2.5 pt-5 pb-3">
         {cell.svgPath ? (
-          <Image
-            src={cell.svgPath}
-            alt={cell.label}
-            width={52}
-            height={52}
-            className="drop-shadow"
-          />
+          /* SVG sticker — white rounded container */
+          <div
+            className="rounded-xl overflow-hidden flex items-center justify-center"
+            style={{
+              width: "clamp(48px, 7vw, 76px)",
+              height: "clamp(48px, 7vw, 76px)",
+              background: "rgba(255,255,255,0.92)",
+              boxShadow: "0 2px 8px rgba(0,0,0,0.12)",
+            }}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={cell.svgPath}
+              alt={cell.label}
+              style={{
+                width: "80%",
+                height: "80%",
+                objectFit: "contain",
+              }}
+            />
+          </div>
         ) : (
+          /* Fallback emoji */
           <span
             className="select-none leading-none"
-            style={{ fontSize: "clamp(24px, 4vw, 40px)" }}
+            style={{ fontSize: "clamp(22px, 3.8vw, 38px)" }}
           >
             {cell.emoji}
           </span>
@@ -81,7 +91,7 @@ export default function JourneyCellComponent({ cell }: Props) {
         {/* Label */}
         <span
           className="font-bold text-white text-center leading-tight drop-shadow-sm"
-          style={{ fontSize: "clamp(10px, 1.4vw, 14px)" }}
+          style={{ fontSize: "clamp(9px, 1.3vw, 13px)" }}
         >
           {cell.label}
         </span>
@@ -90,7 +100,7 @@ export default function JourneyCellComponent({ cell }: Props) {
         {cell.years && (
           <span
             className="text-white/70 text-center leading-tight"
-            style={{ fontSize: "clamp(8px, 1vw, 11px)" }}
+            style={{ fontSize: "clamp(7px, 0.9vw, 10px)" }}
           >
             {cell.years}
           </span>
@@ -99,9 +109,7 @@ export default function JourneyCellComponent({ cell }: Props) {
 
       {/* Hover popup */}
       {active && (
-        <div
-          className={`journey-popup ${dir === "up" ? "popup-up" : "popup-down"}`}
-        >
+        <div className={`journey-popup ${dir === "up" ? "popup-up" : "popup-down"}`}>
           <div className="flex items-center gap-1.5 mb-1.5">
             <span className="text-base">{cell.emoji}</span>
             <span className="font-semibold text-[12px] text-foreground leading-tight">
@@ -109,13 +117,9 @@ export default function JourneyCellComponent({ cell }: Props) {
             </span>
           </div>
           {cell.years && (
-            <p className="text-[10px] text-accent mb-1.5 font-medium">
-              {cell.years}
-            </p>
+            <p className="text-[10px] text-accent mb-1.5 font-medium">{cell.years}</p>
           )}
-          <p className="text-[11px] text-muted leading-relaxed">
-            {cell.content}
-          </p>
+          <p className="text-[11px] text-muted leading-relaxed">{cell.content}</p>
         </div>
       )}
     </div>
