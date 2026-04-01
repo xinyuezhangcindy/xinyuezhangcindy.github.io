@@ -7,9 +7,13 @@ import { siteConfig } from "@/config/site";
 export default function SiteHeader() {
   const pathname = usePathname();
 
+  // The landing page is full-screen — no header
+  if (pathname === "/") return null;
+
   return (
     <header className="sticky top-0 z-40 bg-background/90 backdrop-blur-sm border-b border-border">
       <div className="max-w-3xl mx-auto px-6 h-14 flex items-center justify-between">
+        {/* Logo / name — links back to landing */}
         <Link
           href="/"
           className="font-serif text-lg text-foreground hover:text-accent transition-colors"
@@ -18,7 +22,7 @@ export default function SiteHeader() {
         </Link>
 
         <nav className="flex items-center gap-6">
-          <NavLink href="/" active={pathname === "/"}>
+          <NavLink href="/about" active={pathname === "/about"}>
             About
           </NavLink>
           <NavLink href="/journey" active={pathname === "/journey"}>

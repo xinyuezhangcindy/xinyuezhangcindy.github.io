@@ -14,7 +14,7 @@ export default function JourneyPage() {
           The Journey
         </h1>
         <p className="text-sm text-muted leading-relaxed">
-          Life as a Monopoly board — every stop a place that shaped me.
+          Every stop a place that shaped me.
           <br />
           Hover over a square to explore.
         </p>
